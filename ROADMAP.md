@@ -36,3 +36,11 @@ No stable release is declared until the exact app identity, runtime revision and
 
 - The validator requires the PNG IHDR chunk length to be exactly 13 bytes; a regression test mutates the declared length and verifies rejection. Package-integrity workflow passed on the updated branch. CI validates package structure only; physical Vita install, LiveArea visual inspection, save/load and suspend/resume remain separate release gates.
 - Workflow evidence: [#46181437583](https://github.com/SilverCrow2323/Harvest-December-Reharvested-Portable/actions/runs/46181437583).
+
+
+## PSF identity integrity gate — 2026-11-29
+
+- [x] Add a regression fixture with two `TITLE_ID` records in one PSF index table.
+- [x] Require the package validator to reject duplicate identity keys rather than silently accepting the first or last value.
+- [ ] Verify the updated package-validation workflow on this PR head.
+- This is host-side structural validation only. VPK installation, LiveArea launch, save behavior, game compatibility and physical PS Vita testing remain unverified; no release version is changed.
