@@ -44,3 +44,11 @@ No stable release is declared until the exact app identity, runtime revision and
 - [x] Require the package validator to reject duplicate identity keys rather than silently accepting the first or last value.
 - [ ] Verify the updated package-validation workflow on this PR head.
 - This is host-side structural validation only. VPK installation, LiveArea launch, save behavior, game compatibility and physical PS Vita testing remain unverified; no release version is changed.
+
+
+## Cross-port LiveArea filename parity — 2026-12-02
+
+- [x] Align the collaborative Harvest December validator with the stricter filename contract used by the owned Ren'Py Vita ports: preserve the exact XML value, require NFC normalization, reject Unicode control/format/surrogate characters, and cap the UTF-8 filename at 255 bytes.
+- [x] Add regressions for bidi controls, C1 controls, decomposed Unicode, surrogate code points, the 255/256-byte boundary, and leading/trailing whitespace or dots.
+- [ ] Confirm the package-integrity workflow on this PR head.
+- This change is host-side validation only. It does not establish a Vita installation, LiveArea visual, gameplay, save/load, suspend/resume, or release result.
